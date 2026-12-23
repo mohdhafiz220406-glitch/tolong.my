@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolong.my - Semua Bantuan Percuma Dalam Satu Tempat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060E1F',
+                            900: '#0A192F',
+                            800: '#112240',
+                            700: '#1D3557',
+                            600: '#2A4B7C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Sky Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Sky Gradients */
+        .sky-day {
+            background: linear-gradient(180deg, #0284C7 0%, #38BDF8 55%, #E0F2FE 100%);
+        }
+
+        .sky-night {
+            background: linear-gradient(180deg, #040914 0%, #0A192F 65%, #112240 100%);
+        }
+
+        /* Moon & Rope Drop Bounce + Gentle Swing Animation */
+        @keyframes ropeDrop {
+            0% {
+                transform: translateY(-220px) rotate(0deg);
+                opacity: 0;
+            }
+
+            55% {
+                transform: translateY(18px) rotate(3deg);
+                opacity: 1;
+            }
+
+            75% {
+                transform: translateY(-8px) rotate(-2deg);
+            }
+
+            90% {
+                transform: translateY(4px) rotate(1deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes gentleSwing {
+
+            0%,
+            100% {
+                transform: rotate(-2.5deg);
+            }
+
+            50% {
+                transform: rotate(2.5deg);
+            }
+        }
+
+        .moon-hanger {
+            transform-origin: top center;
+            animation: ropeDrop 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards, gentleSwing 5s ease-in-out 1.3s infinite;
+        }
+
+        /* Twinkling Stars */
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.85);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .star {
+            position: absolute;
+            background-color: #FFFFFF;
+            border-radius: 9999px;
+            animation: twinkle var(--duration, 3s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Drifting Clouds for Day Mode */
+        @keyframes floatCloud {
+
+            0%,
+            100% {
+                transform: translateX(0px);
+            }
+
+            50% {
+                transform: translateX(22px);
+            }
+        }
+
+        .cloud-drift {
+            animation: floatCloud 9s ease-in-out infinite;
+        }
+
+        /* Sun Glow */
+        @keyframes pulseSun {
+
+            0%,
+            100% {
+                box-shadow: 0 0 35px rgba(253, 224, 71, 0.7), 0 0 70px rgba(250, 204, 21, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(253, 224, 71, 0.95), 0 0 95px rgba(250, 204, 21, 0.6);
+            }
+        }
+
+        .sun-orb {
+            animation: pulseSun 4s ease-in-out infinite;
+        }
+
+        /* Modal Backdrop Transition */
+        .modal-enter {
+            animation: fadeInScale 0.22s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1D3557;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 flex flex-col min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY HEADER                                                         -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-navy-700/70 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Website Name -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white text-navy-900 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-hand-holding-heart text-xl sm:text-2xl text-navy-900"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="font-heading font-extrabold text-lg sm:text-2xl tracking-tight text-white leading-none">
+                            Tolong<span class="text-sky-400">.my</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs text-slate-300 font-medium hidden sm:inline-block mt-0.5">
+                            Bantuan Komuniti Malaysia
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <button onclick="navigateTo('home')" data-nav="home"
+                        class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-navy-900">
+                        Home
+                    </button>
+                    <button onclick="navigateTo('bantuan')" data-nav="bantuan"
+                        class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-white transition-all">
+                        Bantuan
+                    </button>
+                    <button onclick="navigateTo('kerja')" data-nav="kerja"
+                        class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-white transition-all">
+                        Kerja Sambilan
+                    </button>
+                    <button onclick="navigateTo('barang')" data-nav="barang"
+                        class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-white transition-all">
+                        Barang Percuma
+                    </button>
+                    <button onclick="navigateTo('hubungi')" data-nav="hubungi"
+                        class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-white transition-all">
+                        Hubungi Kami
+                    </button>
+                </nav>
+
+                <!-- Right Controls: Saved Counter, Day/Night Toggle, Mobile Hamburger -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Saved Bantuan Quick Button -->
+                    <button onclick="openSavedModal()" title="Senarai Bantuan Disimpan"
+                        class="relative p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 transition-all">
+                        <i class="fa-solid fa-heart text-rose-400"></i>
+                        <span id="saved-count-badge"
+                            class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Day / Night Mode Toggle Button -->
+                    <button id="theme-toggle-btn" onclick="toggleSkyMode()" aria-label="Tukar Mode Siang atau Malam"
+                        class="flex items-center gap-2 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 transition-all shadow-sm">
+                        <i id="theme-icon" class="fa-solid fa-moon text-amber-300 text-base"></i>
+                        <span id="theme-label" class="text-xs font-semibold hidden sm:inline">Malam</span>
+                    </button>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu Utama"
+                        class="lg:hidden p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-navy-800 border-t border-navy-700 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home"
+                class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-white text-navy-900 flex items-center gap-3">
+                <i class="fa-solid fa-house w-5"></i> Home
+            </button>
+            <button onclick="navigateTo('bantuan'); toggleMobileMenu();" data-nav="bantuan"
+                class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-navy-700 flex items-center gap-3">
+                <i class="fa-solid fa-hand-holding-heart w-5"></i> Bantuan
+            </button>
+            <button onclick="navigateTo('kerja'); toggleMobileMenu();" data-nav="kerja"
+                class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-navy-700 flex items-center gap-3">
+                <i class="fa-solid fa-briefcase w-5"></i> Kerja Sambilan
+            </button>
+            <button onclick="navigateTo('barang'); toggleMobileMenu();" data-nav="barang"
+                class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-navy-700 flex items-center gap-3">
+                <i class="fa-solid fa-box-open w-5"></i> Barang Percuma
+            </button>
+            <button onclick="navigateTo('hubungi'); toggleMobileMenu();" data-nav="hubungi"
+                class="nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-navy-700 flex items-center gap-3">
+                <i class="fa-solid fa-envelope w-5"></i> Hubungi Kami
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN SPA CONTENT CONTAINER                                            -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow">
+
+        <!-- ================================================================= -->
+        <!-- PAGE 1: HOMEPAGE                                                  -->
+        <!-- ================================================================= -->
+        <section id="page-home" class="page-section block">
+
+            <!-- HERO SECTION WITH DYNAMIC SKY, STARS, CLOUDS & HANGING MOON -->
+            <div id="hero-sky"
+                class="relative overflow-hidden sky-night transition-all duration-700 pt-8 pb-16 sm:pt-12 sm:pb-20">
+
+                <!-- Twinkling Stars Layer (Visible in Night Mode) -->
+                <div id="stars-container" class="absolute inset-0 pointer-events-none transition-opacity duration-700">
+                </div>
+
+                <!-- Day Clouds & Sun Layer (Visible in Day Mode) -->
+                <div id="day-elements"
+                    class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-700">
+                    <!-- Bright Sun -->
+                    <div
+                        class="sun-orb absolute top-8 left-8 sm:left-16 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-300 border-4 border-amber-100">
+                    </div>
+                    <!-- Decorative Clouds -->
+                    <div class="cloud-drift absolute top-14 left-1/4 text-white/75 text-5xl sm:text-6xl">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div class="cloud-drift absolute top-28 right-1/4 text-white/60 text-4xl sm:text-5xl"
+                        style="animation-delay: -3s;">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                </div>
+
+                <!-- Hanging Rope & Crescent Moon / Sun Animation -->
+                <div id="moon-rope-wrapper"
+                    class="moon-hanger absolute top-0 right-5 sm:right-14 md:right-24 z-10 flex flex-col items-center pointer-events-none">
+                    <!-- Rope Line -->
+                    <div id="rope-line"
+                        class="w-0.5 sm:w-1 h-20 sm:h-28 bg-gradient-to-b from-slate-300 to-amber-200 shadow"></div>
+
+                    <!-- 1. Hanging Moon SVG (Untuk Mode Malam) -->
+                    <div id="hanging-moon-svg" class="relative -mt-1 drop-shadow-[0_0_20px_rgba(253,224,71,0.75)]">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="5" r="3" stroke="#FDE047" stroke-width="2.5" />
+                            <path
+                                d="M43.5 44.5C32.7304 44.5 24 35.7696 24 25C24 18.8529 26.8453 13.3704 31.2932 9.79688C21.3268 10.6742 13.5 19.0352 13.5 29.25C13.5 40.0196 22.2304 48.75 33 48.75C40.4216 48.75 46.8749 44.5999 50.1656 38.4946C48.1333 42.1042 46.0211 44.5 43.5 44.5Z"
+                                fill="#FEF08A" stroke="#FACC15" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M46 16L47.2 19.3L50.5 20.5L47.2 21.7L46 25L44.8 21.7L41.5 20.5L44.8 19.3L46 16Z"
+                                fill="#FEF08A" />
+                        </svg>
+                    </div>
+
+                    <!-- 2. Hanging Sun SVG (Untuk Mode Siang / Light Mode) -->
+                    <div id="hanging-sun-svg" class="hidden relative -mt-1 drop-shadow-[0_0_25px_rgba(251,191,36,0.9)]">
+                        <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Hook ring -->
+                            <circle cx="32" cy="5" r="3" stroke="#F59E0B" stroke-width="2.5" />
+                            <!-- Sun Rays -->
+                            <path
+                                d="M32 11V15M32 51V55M12 33H16M48 33H52M17.8 18.8L20.7 21.7M43.3 44.3L46.2 47.2M46.2 18.8L43.3 21.7M20.7 44.3L17.8 47.2"
+                                stroke="#FDE047" stroke-width="3" stroke-linecap="round" />
+                            <!-- Sun Core -->
+                            <circle cx="32" cy="33" r="12" fill="#FACC15" stroke="#FEF08A" stroke-width="2.5" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Hero Main Content -->
+                <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <!-- Mode Indicator Pill -->
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-medium mb-4 shadow-sm">
+                        <span id="sky-status-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                        <span id="sky-status-text">Portal Bantuan Komuniti 24 Jam</span>
+                    </div>
+
+                    <!-- Big Clear Website Name -->
+                    <h1 id="hero-title"
+                        class="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-white drop-shadow-md mb-3">
+                        Tolong<span class="text-sky-300">.my</span>
+                    </h1>
+
+                    <!-- Tagline -->
+                    <p id="hero-tagline"
+                        class="text-lg sm:text-2xl md:text-3xl font-semibold text-white/95 max-w-3xl mx-auto mb-8 drop-shadow-sm">
+                        Semua Bantuan Percuma Dalam Satu Tempat
+                    </p>
+
+                    <!-- CENTRAL SEARCH BAR WITH NEGERI & CATEGORY FILTER -->
+                    <div
+                        class="max-w-4xl mx-auto bg-white dark:bg-navy-800 p-3 sm:p-4 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-navy-700 mb-10">
+                        <form onsubmit="handleHeroSearch(event)"
+                            class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
+                            <!-- Keyword Input -->
+                            <div class="md:col-span-5 relative flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-4"></i>
+                                <input type="text" id="hero-search-input"
+                                    placeholder="Cari bantuan (cth: Makanan, Tuisyen, Zakat)..."
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white placeholder-slate-500 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700 dark:focus:ring-sky-400">
+                            </div>
+
+                            <!-- Negeri Dropdown -->
+                            <div class="md:col-span-3 relative flex items-center">
+                                <i
+                                    class="fa-solid fa-location-dot text-navy-700 dark:text-sky-400 absolute left-3.5"></i>
+                                <select id="hero-negeri-select" aria-label="Pilih Negeri"
+                                    class="w-full pl-10 pr-8 py-3.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700 dark:focus:ring-sky-400 appearance-none cursor-pointer">
+                                    <option value="Semua">Semua Negeri</option>
+                                    <option value="Selangor">Selangor</option>
+                                    <option value="Kuala Lumpur">Kuala Lumpur</option>
+                                    <option value="Johor">Johor</option>
+                                    <option value="Pulau Pinang">Pulau Pinang</option>
+                                    <option value="Kelantan">Kelantan</option>
+                                    <option value="Terengganu">Terengganu</option>
+                                    <option value="Pahang">Pahang</option>
+                                    <option value="Perak">Perak</option>
+                                    <option value="Kedah">Kedah</option>
+                                    <option value="Perlis">Perlis</option>
+                                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+                                    <option value="Melaka">Melaka</option>
+                                    <option value="Sabah">Sabah</option>
+                                    <option value="Sarawak">Sarawak</option>
+                                    <option value="Putrajaya">Putrajaya</option>
+                                </select>
+                                <i
+                                    class="fa-solid fa-chevron-down text-xs text-slate-400 absolute right-3.5 pointer-events-none"></i>
+                            </div>
+
+                            <!-- Filter Kategori Dropdown -->
+                            <div class="md:col-span-2 relative flex items-center">
+                                <i class="fa-solid fa-filter text-navy-700 dark:text-sky-400 absolute left-3.5"></i>
+                                <select id="hero-kategori-select" aria-label="Filter Kategori"
+                                    class="w-full pl-9 pr-7 py-3.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700 dark:focus:ring-sky-400 appearance-none cursor-pointer">
+                                    <option value="Semua">Kategori</option>
+                                    <option value="Makanan Percuma">Makanan Percuma</option>
+                                    <option value="Bantuan Duit">Bantuan Duit</option>
+                                    <option value="Kesihatan">Kesihatan</option>
+                                    <option value="Belajar Percuma">Belajar Percuma</option>
+                                </select>
+                                <i
+                                    class="fa-solid fa-chevron-down text-xs text-slate-400 absolute right-3 pointer-events-none"></i>
+                            </div>
+
+                            <!-- Search Submit Button -->
+                            <div class="md:col-span-2">
+                                <button type="submit"
+                                    class="w-full h-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-navy-950 font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-search"></i> Cari
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- 2 LANDSCAPE CAROUSEL SLIDES (Makanan Percuma & Tuisyen Percuma) -->
+                    <div
+                        class="max-w-5xl mx-auto relative rounded-2xl overflow-hidden shadow-2xl border-2 border-white/25 bg-navy-900">
+                        <div id="carousel-track" class="flex transition-transform duration-500 ease-out">
+                            <!-- Slide 1: Bantuan Makanan Percuma -->
+                            <div class="w-full flex-shrink-0 relative h-56 sm:h-72 md:h-80">
+                                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80"
+                                    onerror="this.src='https://placehold.co/1200x450/0A192F/FFFFFF?text=Bantuan+Makanan+Percuma+Komuniti'"
+                                    alt="Bantuan Makanan Percuma" class="w-full h-full object-cover opacity-65">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/60 to-transparent flex items-center p-6 sm:p-10 text-left">
+                                    <div class="max-w-lg">
+                                        <span
+                                            class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider mb-2">
+                                            Program Dapur Komuniti
+                                        </span>
+                                        <h2
+                                            class="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
+                                            Bantuan Makanan Percuma & Food Bank
+                                        </h2>
+                                        <p class="text-slate-200 text-xs sm:text-sm md:text-base mb-4">
+                                            Dapatkan pek makanan panas harian dan barangan dapur asas percuma untuk
+                                            keluarga B40 & pelajar memerlukan di seluruh Malaysia.
+                                        </p>
+                                        <button onclick="quickFilterBantuan('Makanan Percuma')"
+                                            class="px-5 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-sky-100 font-bold text-xs sm:text-sm transition-all shadow">
+                                            Lihat Lokasi Makanan Percuma <i class="fa-solid fa-arrow-right ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Tuisyen Percuma -->
+                            <div class="w-full flex-shrink-0 relative h-56 sm:h-72 md:h-80">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+                                    onerror="this.src='https://placehold.co/1200x450/112240/FFFFFF?text=Tuisyen+Percuma+Pelajar+B40'"
+                                    alt="Tuisyen Percuma" class="w-full h-full object-cover opacity-65">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/60 to-transparent flex items-center p-6 sm:p-10 text-left">
+                                    <div class="max-w-lg">
+                                        <span
+                                            class="inline-block px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold uppercase tracking-wider mb-2">
+                                            Pendidikan Untuk Semua
+                                        </span>
+                                        <h2
+                                            class="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
+                                            Tuisyen Percuma SPM & Kelas Bimbingan
+                                        </h2>
+                                        <p class="text-slate-200 text-xs sm:text-sm md:text-base mb-4">
+                                            Kelas tambahan percuma subjek teras (Matematik, Sains, Bahasa Inggeris)
+                                            secara fizikal dan dalam talian oleh guru sukarelawan.
+                                        </p>
+                                        <button onclick="quickFilterBantuan('Belajar Percuma')"
+                                            class="px-5 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-sky-100 font-bold text-xs sm:text-sm transition-all shadow">
+                                            Daftar Tuisyen Percuma <i class="fa-solid fa-arrow-right ml-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Carousel Controls -->
+                        <button onclick="prevSlide()" aria-label="Slide Sebelumnya"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/80 hover:bg-white text-white hover:text-navy-900 flex items-center justify-center transition-all border border-white/20">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="nextSlide()" aria-label="Slide Seterusnya"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/80 hover:bg-white text-white hover:text-navy-900 flex items-center justify-center transition-all border border-white/20">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <!-- Carousel Dots -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                            <button onclick="goToSlide(0)" id="dot-0"
+                                class="w-6 h-2 rounded-full bg-white transition-all"></button>
+                            <button onclick="goToSlide(1)" id="dot-1"
+                                class="w-2 h-2 rounded-full bg-white/50 transition-all"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 KATEGORI UTAMA -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-30">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                    <!-- 1. Makanan Percuma -->
+                    <button onclick="quickFilterBantuan('Makanan Percuma')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 group-hover:bg-white/15 group-hover:text-amber-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-bowl-rice"></i>
+                        </div>
+                        <span class="font-bold text-sm">Makanan Percuma</span>
+                    </button>
+
+                    <!-- 2. Bantuan Duit -->
+                    <button onclick="quickFilterBantuan('Bantuan Duit')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 group-hover:bg-white/15 group-hover:text-emerald-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <span class="font-bold text-sm">Bantuan Duit</span>
+                    </button>
+
+                    <!-- 3. Kesihatan -->
+                    <button onclick="quickFilterBantuan('Kesihatan')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 group-hover:bg-white/15 group-hover:text-rose-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <span class="font-bold text-sm">Kesihatan</span>
+                    </button>
+
+                    <!-- 4. Belajar Percuma -->
+                    <button onclick="quickFilterBantuan('Belajar Percuma')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 group-hover:bg-white/15 group-hover:text-sky-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="font-bold text-sm">Belajar Percuma</span>
+                    </button>
+
+                    <!-- 5. Kerja Sambilan -->
+                    <button onclick="navigateTo('kerja')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 group-hover:bg-white/15 group-hover:text-indigo-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <span class="font-bold text-sm">Kerja Sambilan</span>
+                    </button>
+
+                    <!-- 6. Barang Percuma -->
+                    <button onclick="navigateTo('barang')"
+                        class="bg-white dark:bg-navy-800 hover:bg-navy-900 dark:hover:bg-navy-700 text-navy-900 dark:text-white hover:text-white p-5 rounded-2xl shadow-lg border border-slate-100 dark:border-navy-700 transition-all group text-center flex flex-col items-center">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 group-hover:bg-white/15 group-hover:text-purple-300 flex items-center justify-center text-2xl mb-3 transition-colors">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <span class="font-bold text-sm">Barang Percuma</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BANTUAN TERKINI -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-sky-400">Dikemas
+                            Kini Minggu Ini</span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-navy-900 dark:text-white">
+                            Bantuan Terkini
+                        </h2>
+                    </div>
+                    <button onclick="navigateTo('bantuan')"
+                        class="text-sm font-bold text-navy-800 dark:text-sky-400 hover:underline flex items-center gap-1 self-start sm:self-auto">
+                        Lihat Semua Bantuan <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="home-terkini-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- BANTUAN POPULAR -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span
+                            class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Paling
+                            Ramai Dilihat</span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-navy-900 dark:text-white">
+                            Bantuan Popular
+                        </h2>
+                    </div>
+                    <button onclick="navigateTo('bantuan', 'popular')"
+                        class="text-sm font-bold text-navy-800 dark:text-sky-400 hover:underline flex items-center gap-1 self-start sm:self-auto">
+                        Susun Paling Popular <i class="fa-solid fa-fire text-orange-500"></i>
+                    </button>
+                </div>
+                <div id="home-popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- STATISTIK KOMUNITI -->
+            <div class="bg-navy-900 text-white py-14 my-8 border-y border-navy-700">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10">
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl">Impak Komuniti Tolong.my</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1">Bersama meringankan beban rakyat Malaysia
+                            tanpa mengira latar belakang.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="bg-navy-800/80 p-8 rounded-2xl border border-navy-700">
+                            <div
+                                class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-white mb-1"
+                                id="stat-bantuan">148+</div>
+                            <div class="text-slate-300 font-medium">Jumlah Bantuan Aktif</div>
+                        </div>
+                        <div class="bg-navy-800/80 p-8 rounded-2xl border border-navy-700">
+                            <div
+                                class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-white mb-1"
+                                id="stat-negeri">16</div>
+                            <div class="text-slate-300 font-medium">Negeri & Wilayah Persekutuan</div>
+                        </div>
+                        <div class="bg-navy-800/80 p-8 rounded-2xl border border-navy-700">
+                            <div
+                                class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-white mb-1"
+                                id="stat-orang">12,500+</div>
+                            <div class="text-slate-300 font-medium">Jumlah Orang Dibantu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KENAPA WEBSITE NI & CARA GUNA -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+                <!-- Kenapa Website Ni: 3 Kotak -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-navy-900 dark:text-white">
+                            Kenapa Gunakan Tolong.my?</h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-2">Direka khas supaya mudah
+                            diakses oleh sesiapa sahaja, termasuk warga emas dan pengguna telefon pintar asas.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            class="bg-white dark:bg-navy-800 p-7 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">100 Peratus
+                                Percuma</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                Tiada sebarang caj tersembunyi, tiada yuran keahlian, dan tiada orang tengah. Semua
+                                bantuan terus daripada penganjur kepada penerima.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-navy-800 p-7 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">Tanpa Login
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                Tidak perlu daftar akaun, kata laluan atau isi borang rumit. Buka laman web, cari
+                                bantuan berdekatan dan terus hubungi penganjur.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-navy-800 p-7 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-2">Update Setiap
+                                Minggu</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                Senarai lokasi food bank, tuisyen percuma, kerja sambilan dan barang terpakai sentiasa
+                                dikemas kini hasil sumbangan komuniti.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cara Guna: 3 Step -->
+                <div
+                    class="bg-white dark:bg-navy-800 rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-100 dark:border-navy-700">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-navy-900 dark:text-white">Cara
+                            Guna Dalam 3 Langkah Mudah</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="relative flex flex-col items-center text-center">
+                            <div
+                                class="w-14 h-14 rounded-full bg-navy-900 dark:bg-sky-500 text-white dark:text-navy-950 font-heading font-extrabold text-xl flex items-center justify-center mb-4 shadow-md">
+                                1</div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1">Pilih Kategori
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">Pilih jenis bantuan yang diperlukan
+                                seperti Makanan Percuma, Bantuan Duit, Kesihatan atau Belajar.</p>
+                        </div>
+                        <div class="relative flex flex-col items-center text-center">
+                            <div
+                                class="w-14 h-14 rounded-full bg-navy-900 dark:bg-sky-500 text-white dark:text-navy-950 font-heading font-extrabold text-xl flex items-center justify-center mb-4 shadow-md">
+                                2</div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1">Pilih Negeri
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">Tapis senarai mengikut negeri atau
+                                kawasan terdekat dengan tempat tinggal anda.</p>
+                        </div>
+                        <div class="relative flex flex-col items-center text-center">
+                            <div
+                                class="w-14 h-14 rounded-full bg-navy-900 dark:bg-sky-500 text-white dark:text-navy-950 font-heading font-extrabold text-xl flex items-center justify-center mb-4 shadow-md">
+                                3</div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1">Tekan WhatsApp
+                                Atau Google Maps</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm">Hubungi terus pihak penganjur melalui
+                                WhatsApp untuk pengesahan atau buka lokasi di Google Maps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Form Hantar Bantuan -->
+                <div
+                    class="bg-gradient-to-r from-navy-900 to-navy-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+                    <div class="max-w-2xl text-center lg:text-left">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full bg-white/15 text-sky-300 text-xs font-bold uppercase tracking-wider mb-3">
+                            Sumbangan Maklumat Komuniti
+                        </span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl mb-2">
+                            Tahu Mana-Mana Lokasi Bantuan Percuma?
+                        </h2>
+                        <p class="text-slate-200 text-sm sm:text-base">
+                            Bantu sebarkan maklumat masjid, NGO, kedai makan atau individu yang menyediakan bantuan
+                            percuma di kawasan anda.
+                        </p>
+                    </div>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_contoh_borang_tolongmy/viewform"
+                        target="_blank" rel="noopener noreferrer"
+                        class="px-7 py-4 rounded-2xl bg-white text-navy-900 hover:bg-sky-100 font-extrabold text-sm sm:text-base shadow-lg transition-transform hover:scale-105 flex items-center gap-3 whitespace-nowrap">
+                        <i class="fa-solid fa-plus-circle text-lg"></i> Nak Kongsi Bantuan
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 2: SENARAI BANTUAN PERCUMA                                   -->
+        <!-- ================================================================= -->
+        <section id="page-bantuan" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Header Banner -->
+            <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-lg">
+                <span class="text-sky-400 text-xs font-bold uppercase tracking-wider">Direktori Komuniti</span>
+                <h1 class="font-heading font-extrabold text-2xl sm:text-4xl mt-1 mb-2">Senarai Bantuan Percuma</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                    Klik pada mana-mana kad bantuan untuk melihat alamat penuh, syarat kelayakan, butang WhatsApp
+                    penganjur dan lokasi Google Maps.
+                </p>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div
+                class="bg-white dark:bg-navy-800 p-4 sm:p-6 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700 mb-8 space-y-4">
+                <!-- Category Pills -->
+                <div class="flex flex-wrap gap-2" id="bantuan-category-pills">
+                    <button onclick="setBantuanCategory('Semua')" data-cat="Semua"
+                        class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition-all">Semua</button>
+                    <button onclick="setBantuanCategory('Makanan Percuma')" data-cat="Makanan Percuma"
+                        class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:bg-navy-800 hover:text-white transition-all">Makanan
+                        Percuma</button>
+                    <button onclick="setBantuanCategory('Bantuan Duit')" data-cat="Bantuan Duit"
+                        class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:bg-navy-800 hover:text-white transition-all">Bantuan
+                        Duit</button>
+                    <button onclick="setBantuanCategory('Kesihatan')" data-cat="Kesihatan"
+                        class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:bg-navy-800 hover:text-white transition-all">Kesihatan</button>
+                    <button onclick="setBantuanCategory('Belajar Percuma')" data-cat="Belajar Percuma"
+                        class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:bg-navy-800 hover:text-white transition-all">Belajar
+                        Percuma</button>
+                </div>
+
+                <!-- Search, Negeri & Sort -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="lg:col-span-2 relative">
+                        <i
+                            class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="bantuan-search" oninput="renderBantuanPage()"
+                            placeholder="Cari nama bantuan atau tempat..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-700">
+                    </div>
+
+                    <div>
+                        <select id="bantuan-negeri" onchange="renderBantuanPage()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            <option value="Semua">Semua Negeri</option>
+                            <option value="Selangor">Selangor</option>
+                            <option value="Kuala Lumpur">Kuala Lumpur</option>
+                            <option value="Johor">Johor</option>
+                            <option value="Pulau Pinang">Pulau Pinang</option>
+                            <option value="Kelantan">Kelantan</option>
+                            <option value="Terengganu">Terengganu</option>
+                            <option value="Pahang">Pahang</option>
+                            <option value="Perak">Perak</option>
+                            <option value="Kedah">Kedah</option>
+                            <option value="Negeri Sembilan">Negeri Sembilan</option>
+                            <option value="Melaka">Melaka</option>
+                            <option value="Sabah">Sabah</option>
+                            <option value="Sarawak">Sarawak</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <select id="bantuan-sort" onchange="renderBantuanPage()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            <option value="terbaru">Susun: Terbaru</option>
+                            <option value="popular">Susun: Paling Popular</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kad Bantuan -->
+            <div id="bantuan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty State: Mesej Tak Jumpa -->
+            <div id="bantuan-empty"
+                class="hidden text-center py-16 bg-white dark:bg-navy-800 rounded-3xl border border-slate-100 dark:border-navy-700">
+                <div
+                    class="w-20 h-20 mx-auto rounded-full bg-slate-100 dark:bg-navy-900 text-slate-400 flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-xl text-navy-900 dark:text-white mb-2">
+                    Bantuan Tak Jumpa, Cuba Cari Lain
+                </h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm max-w-md mx-auto mb-6">
+                    Tiada rekod bantuan yang sepadan dengan tapisan anda buat masa ini. Cuba tukar kata kunci atau pilih
+                    "Semua Negeri".
+                </p>
+                <button onclick="resetBantuanFilter()"
+                    class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-700 transition-all">
+                    Set Semula Carian
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 3: KERJA SAMBILAN UNTUK STUDENT DAN B40                      -->
+        <!-- ================================================================= -->
+        <section id="page-kerja" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Header Banner -->
+            <div
+                class="bg-navy-900 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Peluang Pendapatan
+                        Segera</span>
+                    <h1 class="font-heading font-extrabold text-2xl sm:text-4xl mt-1 mb-2">Kerja Sambilan Untuk Student
+                        Dan B40</h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                        Senarai kerja sambilan fleksibel tanpa pengalaman rumit. Klik pada jawatan untuk melihat tugasan
+                        dan terus WhatsApp majikan.
+                    </p>
+                </div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_contoh_iklan_kerja/viewform" target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-6 py-3.5 rounded-2xl bg-white text-navy-900 hover:bg-sky-100 font-extrabold text-sm shadow-lg transition-transform hover:scale-105 flex items-center gap-2 self-start md:self-auto whitespace-nowrap">
+                    <i class="fa-solid fa-bullhorn"></i> Nak Iklan Kerja
+                </a>
+            </div>
+
+            <!-- Filters for Kerja Sambilan -->
+            <div
+                class="bg-white dark:bg-navy-800 p-4 sm:p-6 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label
+                        class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Negeri</label>
+                    <select id="kerja-negeri" onchange="renderKerjaPage()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <option value="Semua">Semua Negeri</option>
+                        <option value="Selangor">Selangor</option>
+                        <option value="Kuala Lumpur">Kuala Lumpur</option>
+                        <option value="Johor">Johor</option>
+                        <option value="Pulau Pinang">Pulau Pinang</option>
+                        <option value="Kelantan">Kelantan</option>
+                        <option value="Perak">Perak</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Jenis
+                        Kerja</label>
+                    <select id="kerja-jenis" onchange="renderKerjaPage()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <option value="Semua">Semua Jenis Kerja</option>
+                        <option value="Kedai Makan">Kedai Makan</option>
+                        <option value="Kedai Runcit">Kedai Runcit</option>
+                        <option value="Tutor">Tutor</option>
+                        <option value="Rider">Rider</option>
+                        <option value="Event">Event</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Tempoh
+                        Gaji</label>
+                    <select id="kerja-gaji" onchange="renderKerjaPage()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <option value="Semua">Semua Bayaran Gaji</option>
+                        <option value="Sehari">Gaji Sehari</option>
+                        <option value="Seminggu">Gaji Seminggu</option>
+                        <option value="Sebulan">Gaji Sebulan</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- List Kad Kerja -->
+            <div id="kerja-list" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <div id="kerja-empty"
+                class="hidden text-center py-14 bg-white dark:bg-navy-800 rounded-3xl border border-slate-100 dark:border-navy-700">
+                <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1">Tiada Kerja Sambilan
+                    Ditemui</h3>
+                <p class="text-slate-500 text-sm">Cuba pilih negeri atau jenis kerja yang lain.</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 4: BARANG TERPAKAI PERCUMA                                   -->
+        <!-- ================================================================= -->
+        <section id="page-barang" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Header Banner -->
+            <div
+                class="bg-navy-900 text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Rezeki Dikongsi
+                        Bersama</span>
+                    <h1 class="font-heading font-extrabold text-2xl sm:text-4xl mt-1 mb-2">Barang Terpakai Percuma</h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                        Barangan terpakai yang masih elok untuk diberikan percuma kepada yang memerlukan. Siapa cepat
+                        dia dapat.
+                    </p>
+                </div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_contoh_bagi_barang/viewform" target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-6 py-3.5 rounded-2xl bg-white text-navy-900 hover:bg-sky-100 font-extrabold text-sm shadow-lg transition-transform hover:scale-105 flex items-center gap-2 self-start md:self-auto whitespace-nowrap">
+                    <i class="fa-solid fa-box-open"></i> Nak Bagi Barang Percuma
+                </a>
+            </div>
+
+            <!-- Filters for Barang -->
+            <div
+                class="bg-white dark:bg-navy-800 p-4 sm:p-6 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Kategori
+                        Barang</label>
+                    <select id="barang-kategori" onchange="renderBarangPage()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <option value="Semua">Semua Kategori Barang</option>
+                        <option value="Baju">Baju</option>
+                        <option value="Perabot">Perabot</option>
+                        <option value="Barang Elektrik">Barang Elektrik</option>
+                        <option value="Buku">Buku</option>
+                    </select>
+                </div>
+                <div>
+                    <label
+                        class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Negeri</label>
+                    <select id="barang-negeri" onchange="renderBarangPage()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <option value="Semua">Semua Negeri</option>
+                        <option value="Selangor">Selangor</option>
+                        <option value="Kuala Lumpur">Kuala Lumpur</option>
+                        <option value="Johor">Johor</option>
+                        <option value="Pulau Pinang">Pulau Pinang</option>
+                        <option value="Kelantan">Kelantan</option>
+                        <option value="Perak">Perak</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Kad Barang -->
+            <div id="barang-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <div id="barang-empty"
+                class="hidden text-center py-14 bg-white dark:bg-navy-800 rounded-3xl border border-slate-100 dark:border-navy-700">
+                <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white mb-1">Tiada Barang Ditemui</h3>
+                <p class="text-slate-500 text-sm">Cuba pilih kategori atau negeri yang lain.</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PAGE 5: HUBUNGI KAMI & SOALAN LAZIM (FAQ)                         -->
+        <!-- ================================================================= -->
+        <section id="page-hubungi" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-10 mb-10 shadow-lg">
+                <span class="text-sky-400 text-xs font-bold uppercase tracking-wider">Sokongan & Pertanyaan</span>
+                <h1 class="font-heading font-extrabold text-2xl sm:text-4xl mt-1 mb-2">Hubungi Kami</h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                    Ada maklumat bantuan baru, cadangan penambahbaikan atau ingin melaporkan bantuan yang telah tamat?
+                    Hantar mesej terus kepada pasukan kami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Contact Form -> WhatsApp & Info Contact -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div
+                        class="bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700">
+                        <h2 class="font-heading font-bold text-xl text-navy-900 dark:text-white mb-4">Hantar Mesej Ke
+                            WhatsApp</h2>
+                        <form onsubmit="submitContactWhatsApp(event)" class="space-y-4">
+                            <div>
+                                <label
+                                    class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Nama
+                                    Penuh</label>
+                                <input type="text" id="contact-nama" required placeholder="Contoh: Ahmad Bin Ali"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Nombor
+                                    Telefon</label>
+                                <input type="tel" id="contact-telefon" required placeholder="Contoh: 012-3456789"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Mesej
+                                    / Cadangan</label>
+                                <textarea id="contact-mesej" rows="4" required placeholder="Tulis mesej anda di sini..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-navy-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-700"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Hantar Terus Ke WhatsApp
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Official Contact Info Card -->
+                    <div class="bg-navy-900 text-white p-6 rounded-2xl shadow-md space-y-4">
+                        <h3 class="font-heading font-bold text-lg">Info Rasmi http://Tolong.my</h3>
+                        <div class="flex items-center gap-3 text-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-xs">WhatsApp Admin</div>
+                                <div class="font-bold">+60 11-2345 6789</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sky-400">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-slate-400 text-xs">Email Rasmi</div>
+                                <div class="font-bold">admin@tolong.my</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 5 Soalan Lazim (FAQ Accordion) -->
+                <div class="lg:col-span-7">
+                    <div
+                        class="bg-white dark:bg-navy-800 p-6 sm:p-8 rounded-2xl shadow-md border border-slate-100 dark:border-navy-700">
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-navy-900 dark:text-white mb-6">
+                            Soalan Lazim (FAQ)
+                        </h2>
+                        <div class="space-y-3" id="faq-accordion">
+                            <!-- FAQ 1 -->
+                            <div class="border border-slate-200 dark:border-navy-700 rounded-xl overflow-hidden">
+                                <button onclick="toggleFaq(1)"
+                                    class="w-full flex items-center justify-between p-4 text-left font-bold text-navy-900 dark:text-white bg-slate-50 dark:bg-navy-900/60 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                                    <span>1. Adakah Website Ni Percuma?</span>
+                                    <i id="faq-icon-1"
+                                        class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                                </button>
+                                <div id="faq-body-1"
+                                    class="p-4 text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border-t border-slate-100 dark:border-navy-700">
+                                    Ya, 100% percuma untuk semua rakyat Malaysia. Kami tidak mengenakan sebarang bayaran
+                                    kepada penerima bantuan mahupun penganjur yang berkongsi maklumat.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 2 -->
+                            <div class="border border-slate-200 dark:border-navy-700 rounded-xl overflow-hidden">
+                                <button onclick="toggleFaq(2)"
+                                    class="w-full flex items-center justify-between p-4 text-left font-bold text-navy-900 dark:text-white bg-slate-50 dark:bg-navy-900/60 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                                    <span>2. Macam Mana Nak Mohon Bantuan?</span>
+                                    <i id="faq-icon-2"
+                                        class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                                </button>
+                                <div id="faq-body-2"
+                                    class="hidden p-4 text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border-t border-slate-100 dark:border-navy-700">
+                                    Pilih bantuan yang anda perlukan di halaman "Bantuan", klik pada kad tersebut untuk
+                                    melihat syarat dan waktu operasi, kemudian tekan butang "Hubungi Penganjur
+                                    (WhatsApp)" atau terus ke lokasi melalui Google Maps.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 3 -->
+                            <div class="border border-slate-200 dark:border-navy-700 rounded-xl overflow-hidden">
+                                <button onclick="toggleFaq(3)"
+                                    class="w-full flex items-center justify-between p-4 text-left font-bold text-navy-900 dark:text-white bg-slate-50 dark:bg-navy-900/60 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                                    <span>3. Macam Mana Nak Kongsi Bantuan?</span>
+                                    <i id="faq-icon-3"
+                                        class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                                </button>
+                                <div id="faq-body-3"
+                                    class="hidden p-4 text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border-t border-slate-100 dark:border-navy-700">
+                                    Tekan butang "Nak Kongsi Bantuan" di halaman utama dan isi maklumat ringkas di
+                                    Google Form yang disediakan. Pasukan kami akan menyemak dan menyiarkan info tersebut
+                                    setiap minggu.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="border border-slate-200 dark:border-navy-700 rounded-xl overflow-hidden">
+                                <button onclick="toggleFaq(4)"
+                                    class="w-full flex items-center justify-between p-4 text-left font-bold text-navy-900 dark:text-white bg-slate-50 dark:bg-navy-900/60 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                                    <span>4. Adakah Perlu Daftar Akaun Atau Login?</span>
+                                    <i id="faq-icon-4"
+                                        class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                                </button>
+                                <div id="faq-body-4"
+                                    class="hidden p-4 text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border-t border-slate-100 dark:border-navy-700">
+                                    Tidak perlu! Anda boleh terus menggunakan semua fungsi carian dan simpanan kegemaran
+                                    (butang hati) tanpa perlu mendaftar akaun atau memasukkan kata laluan.
+                                </div>
+                            </div>
+
+                            <!-- FAQ 5 -->
+                            <div class="border border-slate-200 dark:border-navy-700 rounded-xl overflow-hidden">
+                                <button onclick="toggleFaq(5)"
+                                    class="w-full flex items-center justify-between p-4 text-left font-bold text-navy-900 dark:text-white bg-slate-50 dark:bg-navy-900/60 hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                                    <span>5. Bagaimana Jika Bantuan Atau Barang Sudah Tamat?</span>
+                                    <i id="faq-icon-5"
+                                        class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                                </button>
+                                <div id="faq-body-5"
+                                    class="hidden p-4 text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-navy-800 border-t border-slate-100 dark:border-navy-700">
+                                    Sila hubungi pihak penganjur melalui WhatsApp terlebih dahulu sebelum hadir ke
+                                    lokasi. Jika stok telah habis atau tamat, anda boleh maklumkan kepada admin melalui
+                                    borang di sebelah supaya status dikemas kini.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- POP-UP MODALS (DETAIL BANTUAN, KERJA, BARANG, SAVED LIST)             -->
+    <!-- ===================================================================== -->
+    <div id="detail-modal"
+        class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="modal-enter bg-white dark:bg-navy-800 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-navy-700 overflow-hidden my-auto relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Tutup Pop-up"
+                class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-900/80 hover:bg-rose-600 text-white flex items-center justify-center transition-colors shadow-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <!-- Dynamic Modal Body -->
+            <div id="modal-content-area"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-900 text-white border-t border-navy-700 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-navy-800">
+                <!-- Brand & Disclaimer -->
+                <div class="md:col-span-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-white text-navy-900 flex items-center justify-center">
+                            <i class="fa-solid fa-hand-holding-heart text-lg"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl">Tolong<span
+                                class="text-sky-400">.my</span></span>
+                    </div>
+                    <p
+                        class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-navy-800/80 p-4 rounded-xl border border-navy-700">
+                        <strong class="text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i> Disclaimer:</strong>
+                        Website ini hanya kumpul maklumat bantuan komuniti. Sila hubungi pihak penganjur untuk
+                        pengesahan sebelum hadir ke lokasi.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 space-y-2">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-400 mb-3">Navigasi
+                        Pantas</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><button onclick="navigateTo('home')"
+                                class="hover:text-white transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('bantuan')" class="hover:text-white transition-colors">Senarai
+                                Bantuan Percuma</button></li>
+                        <li><button onclick="navigateTo('kerja')" class="hover:text-white transition-colors">Kerja
+                                Sambilan Student & B40</button></li>
+                        <li><button onclick="navigateTo('barang')" class="hover:text-white transition-colors">Barang
+                                Terpakai Percuma</button></li>
+                        <li><button onclick="navigateTo('hubungi')" class="hover:text-white transition-colors">Hubungi
+                                Kami & FAQ</button></li>
+                    </ul>
+                </div>
+
+                <!-- Admin WhatsApp & JSON Data Export -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-sky-400 mb-3">Hubungi & Data
+                        Statik</h4>
+                    <a href="https://wa.me/60193468942?text=Salam%20Admin%20Tolong.my%2C%20saya%20ingin%20bertanya%20mengenai%20bantuan."
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp Admin Tolong.my
+                    </a>
+                    <button onclick="downloadDataJson()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-700 font-semibold text-xs flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-file-code text-sky-400"></i> Muat Turun Fail data.json
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+                <p>&copy; 2026 Tolong.my — Semua Bantuan Percuma Dalam Satu Tempat.</p>
+                <p>Dibina untuk Komuniti Malaysia dengan <i class="fa-solid fa-heart text-rose-500"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- STRUCTURED JSON DATA & APPLICATION JAVASCRIPT                         -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * STRUKTUR DATA JSON BERSEPADU (data.json)
+         * Semua data Bantuan, Kerja Sambilan, dan Barang Percuma disimpan di sini
+         * dan boleh dimuat turun sebagai fail data.json melalui butang di footer.
+         */
+        const TOLONG_DATA_JSON = {
+            "bantuan": [
+                {
+                    "id": "b1",
+                    "nama": "Dapur Komuniti Masjid Al-Falah",
+                    "kategori": "Makanan Percuma",
+                    "negeri": "Selangor",
+                    "tempat": "Subang Jaya, Selangor",
+                    "alamat": "Jalan USJ 9/5Q, Subang Business Centre, 47620 Subang Jaya, Selangor",
+                    "waktu_operasi": "Setiap Hari (12:30 Tengah Hari - 2:30 Petang)",
+                    "syarat": "Terbuka kepada semua golongan B40, pelajar, warga emas dan musafir yang memerlukan. Bawa bekas sendiri digalakkan.",
+                    "telefon": "60123456781",
+                    "badge": ["Percuma", "Setiap Hari"],
+                    "popular": 980,
+                    "tarikh_kemaskini": "2026-11-18",
+                    "gambar": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Masjid+Al+Falah+USJ+9+Subang+Jaya"
+                },
+                {
+                    "id": "b2",
+                    "nama": "Kelas Tuisyen Percuma SPM Harapan",
+                    "kategori": "Belajar Percuma",
+                    "negeri": "Kuala Lumpur",
+                    "tempat": "Keramat, Kuala Lumpur",
+                    "alamat": "Dewan Komuniti Datuk Keramat, Jalan Datuk Keramat, 54000 Kuala Lumpur",
+                    "waktu_operasi": "Sabtu & Ahad (9:00 Pagi - 1:00 Petang)",
+                    "syarat": "Pelajar Tingkatan 4 & 5 daripada keluarga berpendapatan rendah (B40). Nota dan alat tulis disediakan percuma.",
+                    "telefon": "60123456782",
+                    "badge": ["Percuma", "Terhad"],
+                    "popular": 865,
+                    "tarikh_kemaskini": "2026-11-17",
+                    "gambar": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Dewan+Komuniti+Datuk+Keramat+Kuala+Lumpur"
+                },
+                {
+                    "id": "b3",
+                    "nama": "Klinik Bergerak & Pemeriksaan Kesihatan Percuma",
+                    "kategori": "Kesihatan",
+                    "negeri": "Kelantan",
+                    "tempat": "Ketereh, Kota Bharu, Kelantan",
+                    "alamat": "Perkarangan Masjid Mukim Ketereh, 16450 Ketereh, Kelantan",
+                    "waktu_operasi": "Setiap Jumaat (8:30 Pagi - 12:00 Tengah Hari)",
+                    "syarat": "Pemeriksaan tekanan darah, gula dalam darah, konsultasi doktor dan ubat asas percuma untuk warga emas dan penduduk setempat.",
+                    "telefon": "60123456783",
+                    "badge": ["Percuma", "Setiap Hari"],
+                    "popular": 920,
+                    "tarikh_kemaskini": "2026-11-19",
+                    "gambar": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Masjid+Ketereh+Kelantan"
+                },
+                {
+                    "id": "b4",
+                    "nama": "Tabung Bantuan Kecemasan Sewa & Bil Asnaf",
+                    "kategori": "Bantuan Duit",
+                    "negeri": "Johor",
+                    "tempat": "Johor Bahru, Johor",
+                    "alamat": "No. 14, Jalan Padi Emas 1/4, Bandar Baru Uda, 81200 Johor Bahru, Johor",
+                    "waktu_operasi": "Isnin - Jumaat (9:00 Pagi - 4:30 Petang)",
+                    "syarat": "Warganegara Malaysia menetap di Johor, ketua isi rumah B40 yang terputus pendapatan atau mempunyai tunggakan bil utiliti kritikal.",
+                    "telefon": "60123456784",
+                    "badge": ["Percuma", "Terhad"],
+                    "popular": 1120,
+                    "tarikh_kemaskini": "2026-11-16",
+                    "gambar": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bandar+Baru+Uda+Johor+Bahru"
+                },
+                {
+                    "id": "b5",
+                    "nama": "Gerobok Rezeki & Bakul Makanan Mutiara",
+                    "kategori": "Makanan Percuma",
+                    "negeri": "Pulau Pinang",
+                    "tempat": "Seberang Jaya, Pulau Pinang",
+                    "alamat": "Surau Al-Muhajirin, Jalan Todak 2, 13700 Seberang Jaya, Pulau Pinang",
+                    "waktu_operasi": "Setiap Hari (8:00 Pagi - 8:00 Malam)",
+                    "syarat": "Ambil barang keperluan asas (beras, minyak, gula, telur) mengikut keperluan keluarga. Sila ambil secara berhemah.",
+                    "telefon": "60123456785",
+                    "badge": ["Percuma", "Setiap Hari"],
+                    "popular": 790,
+                    "tarikh_kemaskini": "2026-11-15",
+                    "gambar": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Seberang+Jaya+Pulau+Pinang"
+                },
+                {
+                    "id": "b6",
+                    "nama": "Bengkel Kemahiran Komputer & Coding Belia",
+                    "kategori": "Belajar Percuma",
+                    "negeri": "Perak",
+                    "tempat": "Ipoh, Perak",
+                    "alamat": "Pusat Komuniti Digital Ipoh, Jalan Sultan Idris Shah, 30000 Ipoh, Perak",
+                    "waktu_operasi": "Setiap Sabtu (2:00 Petang - 5:00 Petang)",
+                    "syarat": "Belia berumur 16-25 tahun. Komputer riba disediakan di pusat latihan. Sijil penyertaan diberikan.",
+                    "telefon": "60123456786",
+                    "badge": ["Percuma", "Terhad"],
+                    "popular": 640,
+                    "tarikh_kemaskini": "2026-11-14",
+                    "gambar": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+                    "maps_url": "https://www.google.com/maps/search/?api=1&query=Jalan+Sultan+Idris+Shah+Ipoh"
+                }
+            ],
+            "kerja": [
+                {
+                    "id": "k1",
+                    "nama_kerja": "Kru Restoran & Pembantu Dapur (Part Time)",
+                    "nama_kedai": "Restoran Nasi Kak Wok Warisan",
+                    "negeri": "Selangor",
+                    "jenis_kerja": "Kedai Makan",
+                    "jenis_gaji": "Sehari",
+                    "gaji": "RM75 / Sehari + Makanan Percuma",
+                    "waktu_kerja": "10:00 Pagi - 6:00 Petang (Boleh pilih hari)",
+                    "lokasi": "Seksyen 7, Shah Alam, Selangor",
+                    "tugas": "Membantu membungkus pesanan pelanggan, menjaga kebersihan kaunter dan melayan pelanggan dengan mesra.",
+                    "syarat": "Terbuka kepada pelajar IPT dan pencari kerja berumur 18 tahun ke atas. Tiada pengalaman diperlukan.",
+                    "telefon": "60134567891",
+                    "badge": ["Urgent", "Student Friendly"]
+                },
+                {
+                    "id": "k2",
+                    "nama_kerja": "Tutor Sambilan Matematik & Bahasa Inggeris",
+                    "nama_kedai": "Pusat Tuisyen Cemerlang Minda",
+                    "negeri": "Kuala Lumpur",
+                    "jenis_kerja": "Tutor",
+                    "jenis_gaji": "Sebulan",
+                    "gaji": "RM900 - RM1,400 / Sebulan",
+                    "waktu_kerja": "Isnin - Khamis (8:00 Malam - 10:00 Malam)",
+                    "lokasi": "Wangsa Maju, Kuala Lumpur",
+                    "tugas": "Mengajar pelajar sekolah rendah dan menengah dalam kumpulan kecil serta menyemak latihan pelajar.",
+                    "syarat": "Pelajar Universiti / Lepasan Diploma atau Ijazah yang minat mengajar dan sabar dengan pelajar.",
+                    "telefon": "60134567892",
+                    "badge": ["Part Time", "Student Friendly"]
+                },
+                {
+                    "id": "k3",
+                    "nama_kerja": "Pembantu Kedai & Juruwang (Cashier)",
+                    "nama_kedai": "Pasar Mini Sejahtera 24",
+                    "negeri": "Kelantan",
+                    "jenis_kerja": "Kedai Runcit",
+                    "jenis_gaji": "Seminggu",
+                    "gaji": "RM420 / Seminggu",
+                    "waktu_kerja": "Syif Pagi (8:00 Pagi - 4:00 Petang)",
+                    "lokasi": "Kubang Kerian, Kota Bharu, Kelantan",
+                    "tugas": "Mengimbas barangan di kaunter bayaran, menyusun stok di rak dan memastikan kedai sentiasa kemas.",
+                    "syarat": "Jujur, menepati masa dan mesra pelanggan. Latihan mesin POS disediakan.",
+                    "telefon": "60134567893",
+                    "badge": ["Urgent", "Part Time"]
+                },
+                {
+                    "id": "k4",
+                    "nama_kerja": "Rider Penghantar Barang & Dokumen",
+                    "nama_kedai": "Kilat Express Logistik",
+                    "negeri": "Johor",
+                    "jenis_kerja": "Rider",
+                    "jenis_gaji": "Sehari",
+                    "gaji": "RM90 - RM130 / Sehari",
+                    "waktu_kerja": "9:00 Pagi - 5:00 Petang (Fleksibel)",
+                    "lokasi": "Tampoi, Johor Bahru, Johor",
+                    "tugas": "Menghantar bungkusan sekitar kawasan Johor Bahru menggunakan motosikal sendiri.",
+                    "syarat": "Mempunyai lesen B2 yang sah, motosikal sendiri dan telefon pintar.",
+                    "telefon": "60134567894",
+                    "badge": ["Urgent", "Part Time"]
+                },
+                {
+                    "id": "k5",
+                    "nama_kerja": "Kru Karnival & Pameran Hujung Minggu",
+                    "nama_kedai": "Megah Event Management",
+                    "negeri": "Pulau Pinang",
+                    "jenis_kerja": "Event",
+                    "jenis_gaji": "Sehari",
+                    "gaji": "RM100 / Sehari + Elaun Makan",
+                    "waktu_kerja": "Sabtu & Ahad (10:00 Pagi - 8:00 Malam)",
+                    "lokasi": "Setia SPICE Arena, Bayan Lepas, Pulau Pinang",
+                    "tugas": "Menyambut pengunjung, mengedarkan risalah acara dan membantu susun atur booth pameran.",
+                    "syarat": "Ceria, boleh berkomunikasi dengan baik dan komited hadir pada hujung minggu.",
+                    "telefon": "60134567895",
+                    "badge": ["Student Friendly", "Part Time"]
+                }
+            ],
+            "barang": [
+                {
+                    "id": "g1",
+                    "nama": "Meja Belajar Kayu & Kerusi",
+                    "kategori": "Perabot",
+                    "negeri": "Selangor",
+                    "lokasi": "Bangi, Selangor",
+                    "status": "Masih Ada",
+                    "keadaan": "Keadaan 8.5/10, kukuh dan bersih. Sesuai untuk pelajar sekolah atau mahasiswa menyewa bilik.",
+                    "telefon": "60145678901",
+                    "gambar": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    "id": "g2",
+                    "nama": "Periuk Nasi Elektrik 1.8L (Berfungsi Baik)",
+                    "kategori": "Barang Elektrik",
+                    "negeri": "Kuala Lumpur",
+                    "lokasi": "Setapak, Kuala Lumpur",
+                    "status": "Masih Ada",
+                    "keadaan": "Masih berfungsi dengan sangat baik. Diberi percuma kepada keluarga baru berpindah atau pelajar bujang.",
+                    "telefon": "60145678902",
+                    "gambar": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    "id": "g3",
+                    "nama": "Set Buku Rujukan SPM & Novel Remaja",
+                    "kategori": "Buku",
+                    "negeri": "Kelantan",
+                    "lokasi": "Pasir Mas, Kelantan",
+                    "status": "Masih Ada",
+                    "keadaan": "Lebih 15 buah buku rujukan Matematik, Sains, Sejarah dan novel ilmiah dalam keadaan terjaga.",
+                    "telefon": "60145678903",
+                    "gambar": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    "id": "g4",
+                    "nama": "Pek Pakaian Kanak-Kanak (Umur 4-7 Tahun)",
+                    "kategori": "Baju",
+                    "negeri": "Johor",
+                    "lokasi": "Skudai, Johor",
+                    "status": "Sudah Diambil",
+                    "keadaan": "Baju harian dan baju kurung kanak-kanak yang telah dibasuh bersih dan dilipat kemas.",
+                    "telefon": "60145678904",
+                    "gambar": "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80"
+                }
+            ]
+        };
+
+        // =====================================================================
+        // STATE MANAGEMENT
+        // =====================================================================
+        let currentPage = 'home';
+        let selectedBantuanCategory = 'Semua';
+        let currentSlide = 0;
+        let carouselInterval = null;
+        let isNightMode = true;
+        let savedBantuanIds = JSON.parse(localStorage.getItem('tolongmy_saved_bantuan') || '[]');
+
+        // =====================================================================
+        // INITIALIZATION ON LOAD
+        // =====================================================================
+        window.onload = function () {
+            generateStars();
+            autoDetectDayOrNight();
+            updateSavedBadge();
+            renderHomeCards();
+            renderBantuanPage();
+            renderKerjaPage();
+            renderBarangPage();
+            startCarouselAutoPlay();
+        };
+
+        // =====================================================================
+        // SKY, STARS, MOON ROPE & DAY/NIGHT MODE LOGIC
+        // =====================================================================
+        function generateStars() {
+            const container = document.getElementById('stars-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const starCount = 45;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 1.5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.top = `${Math.random() * 85}%`;
+                star.style.left = `${Math.random() * 98}%`;
+                star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                star.style.setProperty('--delay', `${Math.random() * 3}s`);
+                container.appendChild(star);
+            }
+        }
+
+        function autoDetectDayOrNight() {
+            const hour = new Date().getHours();
+            // Siang: 7 pagi hingga 6:59 petang (7 - 18)
+            const isDayTime = hour >= 7 && hour < 19;
+            applySkyMode(!isDayTime);
+        }
+
+        function toggleSkyMode() {
+            applySkyMode(!isNightMode);
+            // Replay rope drop bounce animation when toggled
+            const moonWrapper = document.getElementById('moon-rope-wrapper');
+            if (moonWrapper) {
+                moonWrapper.classList.remove('moon-hanger');
+                void moonWrapper.offsetWidth; // trigger reflow
+                moonWrapper.classList.add('moon-hanger');
+            }
+        }
+
+        function applySkyMode(night) {
+            isNightMode = night;
+            const heroSky = document.getElementById('hero-sky');
+            const stars = document.getElementById('stars-container');
+            const dayElements = document.getElementById('day-elements');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+            const htmlEl = document.documentElement;
+
+            // Elemen Bulan & Matahari Gantung
+            const hangingMoon = document.getElementById('hanging-moon-svg');
+            const hangingSun = document.getElementById('hanging-sun-svg');
+            const ropeLine = document.getElementById('rope-line');
+
+            if (isNightMode) {
+                htmlEl.classList.add('dark');
+                heroSky.classList.remove('sky-day');
+                heroSky.classList.add('sky-night');
+                stars.style.opacity = '1';
+                dayElements.style.opacity = '0';
+                themeIcon.className = 'fa-solid fa-moon text-amber-300 text-base';
+                themeLabel.textContent = 'Night Mode';
+
+                // Tunjuk Bulan, Sorok Matahari
+                if (hangingMoon) hangingMoon.classList.remove('hidden');
+                if (hangingSun) hangingSun.classList.add('hidden');
+                if (ropeLine) ropeLine.className = 'w-0.5 sm:w-1 h-20 sm:h-28 bg-gradient-to-b from-slate-300 to-amber-200 shadow';
+            } else {
+                htmlEl.classList.remove('dark');
+                heroSky.classList.remove('sky-night');
+                heroSky.classList.add('sky-day');
+                stars.style.opacity = '0';
+                dayElements.style.opacity = '1';
+                themeIcon.className = 'fa-solid fa-sun text-amber-400 text-base';
+                themeLabel.textContent = 'Light Mode';
+
+                // Tunjuk Matahari, Sorok Bulan
+                if (hangingMoon) hangingMoon.classList.add('hidden');
+                if (hangingSun) hangingSun.classList.remove('hidden');
+                if (ropeLine) ropeLine.className = 'w-0.5 sm:w-1 h-20 sm:h-28 bg-gradient-to-b from-white to-amber-400 shadow';
+            }
+        }
+
+        // =====================================================================
+        // CAROUSEL CONTROLS
+        // =====================================================================
+        function updateCarouselUI() {
+            const track = document.getElementById('carousel-track');
+            if (track) {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+            const dot0 = document.getElementById('dot-0');
+            const dot1 = document.getElementById('dot-1');
+            if (dot0 && dot1) {
+                dot0.className = currentSlide === 0 ? 'w-6 h-2 rounded-full bg-white transition-all' : 'w-2 h-2 rounded-full bg-white/50 transition-all';
+                dot1.className = currentSlide === 1 ? 'w-6 h-2 rounded-full bg-white transition-all' : 'w-2 h-2 rounded-full bg-white/50 transition-all';
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 2;
+            updateCarouselUI();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + 2) % 2;
+            updateCarouselUI();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarouselUI();
+        }
+
+        function startCarouselAutoPlay() {
+            if (carouselInterval) clearInterval(carouselInterval);
+            carouselInterval = setInterval(nextSlide, 5500);
+        }
+
+        // =====================================================================
+        // SPA NAVIGATION
+        // =====================================================================
+        function navigateTo(pageId, sortPreset = null) {
+            currentPage = pageId;
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            // Show target section
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update desktop nav active styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-navy-900 shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-white transition-all';
+                }
+            });
+
+            // Update mobile nav active styles
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-white text-navy-900 flex items-center gap-3';
+                } else {
+                    btn.className = 'nav-btn-mobile w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-navy-700 flex items-center gap-3';
+                }
+            });
+
+            if (pageId === 'bantuan' && sortPreset) {
+                document.getElementById('bantuan-sort').value = sortPreset;
+                renderBantuanPage();
+            }
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-lg';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-lg';
+            }
+        }
+
+        // =====================================================================
+        // HERO SEARCH & QUICK CATEGORY REDIRECT
+        // =====================================================================
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const keyword = document.getElementById('hero-search-input').value;
+            const negeri = document.getElementById('hero-negeri-select').value;
+            const kategori = document.getElementById('hero-kategori-select').value;
+
+            document.getElementById('bantuan-search').value = keyword;
+            document.getElementById('bantuan-negeri').value = negeri;
+            setBantuanCategory(kategori, false);
+            navigateTo('bantuan');
+            renderBantuanPage();
+        }
+
+        function quickFilterBantuan(kategori) {
+            document.getElementById('bantuan-search').value = '';
+            document.getElementById('bantuan-negeri').value = 'Semua';
+            setBantuanCategory(kategori, false);
+            navigateTo('bantuan');
+            renderBantuanPage();
+        }
+
+        // =====================================================================
+        // SAVED BANTUAN (LOCALSTORAGE TANPA LOGIN)
+        // =====================================================================
+        function toggleSaveBantuan(event, id) {
+            event.stopPropagation();
+            const index = savedBantuanIds.indexOf(id);
+            if (index === -1) {
+                savedBantuanIds.push(id);
+            } else {
+                savedBantuanIds.splice(index, 1);
+            }
+            localStorage.setItem('tolongmy_saved_bantuan', JSON.stringify(savedBantuanIds));
+            updateSavedBadge();
+            renderHomeCards();
+            renderBantuanPage();
+        }
+
+        function updateSavedBadge() {
+            const badge = document.getElementById('saved-count-badge');
+            if (badge) badge.textContent = savedBantuanIds.length;
+        }
+
+        function openSavedModal() {
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content-area');
+            const savedItems = TOLONG_DATA_JSON.bantuan.filter(b => savedBantuanIds.includes(b.id));
+
+            let listHtml = '';
+            if (savedItems.length === 0) {
+                listHtml = `
+                    <div class="text-center py-8">
+                        <i class="fa-regular fa-heart text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-600 dark:text-slate-300 font-medium">Tiada bantuan disimpan lagi.</p>
+                        <p class="text-xs text-slate-400 mt-1">Tekan ikon hati pada mana-mana kad bantuan untuk simpan di sini tanpa login.</p>
+                    </div>
+                `;
+            } else {
+                listHtml = savedItems.map(item => `
+                    <div onclick="openBantuanModal('${item.id}')" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-700 cursor-pointer border border-slate-200 dark:border-navy-700 transition-colors">
+                        <div>
+                            <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400">${item.kategori} • ${item.negeri}</span>
+                            <h4 class="font-bold text-sm text-navy-900 dark:text-white">${item.nama}</h4>
+                            <p class="text-xs text-slate-500">${item.waktu_operasi}</p>
+                        </div>
+                        <button onclick="toggleSaveBantuan(event, '${item.id}'); openSavedModal();" class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-navy-800 rounded-lg" title="Buang simpanan">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            content.innerHTML = `
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl text-navy-900 dark:text-white">Bantuan Disimpan (${savedItems.length})</h3>
+                            <p class="text-xs text-slate-500">Disimpan terus dalam peranti anda tanpa perlu login</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                        ${listHtml}
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // RENDER BANTUAN CARDS & MODAL
+        // =====================================================================
+        function createBantuanCardHTML(item) {
+            const isSaved = savedBantuanIds.includes(item.id);
+            const shareText = encodeURIComponent(`*Bantuan Percuma di Tolong.my*\n\n📌 *${item.nama}*\n📍 Negeri: ${item.negeri}\n🕒 Waktu: ${item.waktu_operasi}\n🏠 Alamat: ${item.alamat}\n\nLihat info penuh di http://Tolong.my`);
+
+            const badgesHTML = item.badge.map(b => {
+                let badgeColor = 'bg-emerald-600 text-white';
+                if (b === 'Setiap Hari') badgeColor = 'bg-navy-900/90 text-sky-300 border border-sky-400/30';
+                if (b === 'Terhad') badgeColor = 'bg-amber-500 text-navy-950';
+                return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wide shadow ${badgeColor}">${b}</span>`;
+            }).join('');
+
+            return `
+                <article onclick="openBantuanModal('${item.id}')" class="bg-white dark:bg-navy-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-100 dark:border-navy-700 transition-all duration-300 cursor-pointer flex flex-col group">
+                    <!-- Image & Badges -->
+                    <div class="relative h-48 overflow-hidden bg-navy-900">
+                        <img src="${item.gambar}" onerror="this.src='https://placehold.co/600x400/0A192F/FFFFFF?text=${encodeURIComponent(item.kategori)}'" alt="${item.nama}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            ${badgesHTML}
+                        </div>
+                        <!-- Save Heart Button -->
+                        <button onclick="toggleSaveBantuan(event, '${item.id}')" aria-label="Simpan Bantuan" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-700 flex items-center justify-center shadow-md transition-transform hover:scale-110">
+                            <i class="${isSaved ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-slate-600'}"></i>
+                        </button>
+                        <div class="absolute bottom-2.5 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-navy-950/80 backdrop-blur-sm text-white text-xs font-semibold">
+                                ${item.kategori}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-navy-700 dark:text-sky-400 mb-1.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>${item.negeri}</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-navy-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors line-clamp-2 mb-2">
+                                ${item.nama}
+                            </h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2 mb-4">
+                                <i class="fa-regular fa-clock text-navy-700 dark:text-sky-400 mt-0.5"></i>
+                                <span>${item.waktu_operasi}</span>
+                            </p>
+                        </div>
+
+                        <!-- Bottom Actions -->
+                        <div class="pt-3 border-t border-slate-100 dark:border-navy-700 flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-navy-900 dark:text-sky-400 group-hover:underline">
+                                Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </span>
+                            <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" 
+                               class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp"></i> Share
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomeCards() {
+            const terkiniGrid = document.getElementById('home-terkini-grid');
+            const popularGrid = document.getElementById('home-popular-grid');
+            if (!terkiniGrid || !popularGrid) return;
+
+            const sortedByDate = [...TOLONG_DATA_JSON.bantuan].sort((a, b) => new Date(b.tarikh_kemaskini) - new Date(a.tarikh_kemaskini)).slice(0, 3);
+            const sortedByPopular = [...TOLONG_DATA_JSON.bantuan].sort((a, b) => b.popular - a.popular).slice(0, 3);
+
+            terkiniGrid.innerHTML = sortedByDate.map(createBantuanCardHTML).join('');
+            popularGrid.innerHTML = sortedByPopular.map(createBantuanCardHTML).join('');
+        }
+
+        function setBantuanCategory(category, rerender = true) {
+            selectedBantuanCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 dark:bg-sky-500 text-white dark:text-navy-950 transition-all shadow';
+                } else {
+                    btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 hover:bg-navy-800 hover:text-white transition-all';
+                }
+            });
+            if (rerender) renderBantuanPage();
+        }
+
+        function resetBantuanFilter() {
+            document.getElementById('bantuan-search').value = '';
+            document.getElementById('bantuan-negeri').value = 'Semua';
+            document.getElementById('bantuan-sort').value = 'terbaru';
+            setBantuanCategory('Semua', true);
+        }
+
+        function renderBantuanPage() {
+            const grid = document.getElementById('bantuan-grid');
+            const empty = document.getElementById('bantuan-empty');
+            if (!grid) return;
+
+            const searchVal = document.getElementById('bantuan-search').value.toLowerCase().trim();
+            const negeriVal = document.getElementById('bantuan-negeri').value;
+            const sortVal = document.getElementById('bantuan-sort').value;
+
+            let filtered = TOLONG_DATA_JSON.bantuan.filter(item => {
+                const matchCat = selectedBantuanCategory === 'Semua' || item.kategori === selectedBantuanCategory;
+                const matchNegeri = negeriVal === 'Semua' || item.negeri === negeriVal;
+                const matchSearch = !searchVal ||
+                    item.nama.toLowerCase().includes(searchVal) ||
+                    item.tempat.toLowerCase().includes(searchVal) ||
+                    item.alamat.toLowerCase().includes(searchVal);
+                return matchCat && matchNegeri && matchSearch;
+            });
+
+            if (sortVal === 'popular') {
+                filtered.sort((a, b) => b.popular - a.popular);
+            } else {
+                filtered.sort((a, b) => new Date(b.tarikh_kemaskini) - new Date(a.tarikh_kemaskini));
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createBantuanCardHTML).join('');
+            }
+        }
+
+        function openBantuanModal(id) {
+            const item = TOLONG_DATA_JSON.bantuan.find(b => b.id === id);
+            if (!item) return;
+
+            const waMessage = encodeURIComponent(`Salam sejahtera pihak penganjur *${item.nama}*. Saya dapat maklumat daripada laman web *http://Tolong.my* dan ingin mengesahkan mengenai bantuan ini.`);
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content-area');
+
+            content.innerHTML = `
+                <div>
+                    <!-- Big Image -->
+                    <div class="relative h-60 sm:h-72 bg-navy-900">
+                        <img src="${item.gambar}" onerror="this.src='https://placehold.co/800x450/0A192F/FFFFFF?text=${encodeURIComponent(item.nama)}'" alt="${item.nama}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 right-6">
+                            <span class="px-3 py-1 rounded-full bg-sky-500 text-navy-950 text-xs font-extrabold uppercase">${item.kategori}</span>
+                            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-white mt-2">${item.nama}</h2>
+                        </div>
+                    </div>
+
+                    <!-- Detail Info -->
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-navy-700">
+                                <div class="text-xs text-slate-400 font-bold uppercase">Negeri</div>
+                                <div class="font-bold text-navy-900 dark:text-white mt-0.5">${item.negeri}</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-100 dark:border-navy-700">
+                                <div class="text-xs text-slate-400 font-bold uppercase">No. Telefon Penganjur</div>
+                                <div class="font-bold text-navy-900 dark:text-white mt-0.5">+${item.telefon}</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                            <div>
+                                <span class="font-bold text-navy-900 dark:text-sky-400 block"><i class="fa-solid fa-location-dot mr-1.5"></i> Alamat Penuh:</span>
+                                <p class="mt-0.5">${item.alamat}</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-navy-900 dark:text-sky-400 block"><i class="fa-regular fa-clock mr-1.5"></i> Waktu Operasi:</span>
+                                <p class="mt-0.5">${item.waktu_operasi}</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-navy-900 dark:text-sky-400 block"><i class="fa-solid fa-clipboard-check mr-1.5"></i> Syarat & Maklumat Tambahan:</span>
+                                <p class="mt-0.5 leading-relaxed">${item.syarat}</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a href="https://wa.me/${item.telefon}?text=${waMessage}" target="_blank" rel="noopener noreferrer" 
+                               class="py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm text-center shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi Penganjur (WhatsApp)
+                            </a>
+                            <a href="${item.maps_url}" target="_blank" rel="noopener noreferrer" 
+                               class="py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-navy-950 font-extrabold text-sm text-center shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i> Lihat Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // RENDER KERJA SAMBILAN PAGE & MODAL
+        // =====================================================================
+        function renderKerjaPage() {
+            const list = document.getElementById('kerja-list');
+            const empty = document.getElementById('kerja-empty');
+            if (!list) return;
+
+            const negeriVal = document.getElementById('kerja-negeri').value;
+            const jenisVal = document.getElementById('kerja-jenis').value;
+            const gajiVal = document.getElementById('kerja-gaji').value;
+
+            const filtered = TOLONG_DATA_JSON.kerja.filter(item => {
+                const matchNegeri = negeriVal === 'Semua' || item.negeri === negeriVal;
+                const matchJenis = jenisVal === 'Semua' || item.jenis_kerja === jenisVal;
+                const matchGaji = gajiVal === 'Semua' || item.jenis_gaji === gajiVal;
+                return matchNegeri && matchJenis && matchGaji;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            list.innerHTML = filtered.map(job => {
+                const badgesHTML = job.badge.map(b => {
+                    let cls = 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300';
+                    if (b === 'Urgent') cls = 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300';
+                    if (b === 'Student Friendly') cls = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300';
+                    return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${cls}">${b}</span>`;
+                }).join('');
+
+                return `
+                    <div onclick="openKerjaModal('${job.id}')" class="bg-white dark:bg-navy-800 p-5 sm:p-6 rounded-2xl shadow-md hover:shadow-xl border border-slate-100 dark:border-navy-700 transition-all cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 group">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-xs font-semibold">${job.jenis_kerja}</span>
+                                ${badgesHTML}
+                            </div>
+                            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-navy-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                                ${job.nama_kerja}
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <span><i class="fa-solid fa-store text-navy-700 dark:text-sky-400 mr-1"></i> ${job.nama_kedai}</span>
+                                <span><i class="fa-solid fa-location-dot text-navy-700 dark:text-sky-400 mr-1"></i> ${job.negeri}</span>
+                                <span><i class="fa-regular fa-clock text-navy-700 dark:text-sky-400 mr-1"></i> ${job.waktu_kerja}</span>
+                            </div>
+                        </div>
+                        <div class="flex md:flex-col items-center md:items-end justify-between border-t md:border-t-0 pt-3 md:pt-0 border-slate-100 dark:border-navy-700 gap-2">
+                            <div class="font-heading font-extrabold text-base sm:text-lg text-emerald-600 dark:text-emerald-400">
+                                ${job.gaji}
+                            </div>
+                            <span class="px-4 py-2 rounded-xl bg-navy-900 dark:bg-sky-500 text-white dark:text-navy-950 text-xs font-bold group-hover:scale-105 transition-transform">
+                                Lihat & Mohon <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openKerjaModal(id) {
+            const job = TOLONG_DATA_JSON.kerja.find(k => k.id === id);
+            if (!job) return;
+
+            const waText = encodeURIComponent(`Salam majikan *${job.nama_kedai}*, saya berminat untuk memohon jawatan *${job.nama_kerja}* yang diiklankan di *http://Tolong.my*.`);
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content-area');
+
+            content.innerHTML = `
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-navy-900 text-sky-300 text-xs font-bold uppercase">${job.jenis_kerja} • ${job.negeri}</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-navy-900 dark:text-white mt-2">${job.nama_kerja}</h2>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-300">${job.nama_kedai}</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">Tawaran Gaji (${job.jenis_gaji})</span>
+                        <span class="font-heading font-extrabold text-lg text-emerald-700 dark:text-emerald-400">${job.gaji}</span>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                        <div>
+                            <strong class="text-navy-900 dark:text-sky-400 block"><i class="fa-solid fa-list-check mr-1.5"></i> Tugas Kerja:</strong>
+                            <p class="mt-0.5">${job.tugas}</p>
+                        </div>
+                        <div>
+                            <strong class="text-navy-900 dark:text-sky-400 block"><i class="fa-solid fa-user-check mr-1.5"></i> Syarat Kelayakan:</strong>
+                            <p class="mt-0.5">${job.syarat}</p>
+                        </div>
+                        <div>
+                            <strong class="text-navy-900 dark:text-sky-400 block"><i class="fa-solid fa-location-dot mr-1.5"></i> Lokasi & Waktu Kerja:</strong>
+                            <p class="mt-0.5">${job.lokasi} (${job.waktu_kerja})</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/${job.telefon}?text=${waText}" target="_blank" rel="noopener noreferrer" 
+                       class="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm text-center shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Mohon Sekarang Pergi Ke WhatsApp Majikan
+                    </a>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // RENDER BARANG PERCUMA PAGE & MODAL
+        // =====================================================================
+        function renderBarangPage() {
+            const grid = document.getElementById('barang-grid');
+            const empty = document.getElementById('barang-empty');
+            if (!grid) return;
+
+            const katVal = document.getElementById('barang-kategori').value;
+            const negeriVal = document.getElementById('barang-negeri').value;
+
+            const filtered = TOLONG_DATA_JSON.barang.filter(item => {
+                const matchKat = katVal === 'Semua' || item.kategori === katVal;
+                const matchNegeri = negeriVal === 'Semua' || item.negeri === negeriVal;
+                return matchKat && matchNegeri;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isAvailable = item.status === 'Masih Ada';
+                const statusBadge = isAvailable
+                    ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow">Masih Ada</span>`
+                    : `<span class="px-3 py-1 rounded-full bg-slate-600 text-white text-xs font-extrabold shadow">Sudah Diambil</span>`;
+
+                return `
+                    <article onclick="openBarangModal('${item.id}')" class="bg-white dark:bg-navy-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-slate-100 dark:border-navy-700 transition-all cursor-pointer flex flex-col group ${!isAvailable ? 'opacity-80' : ''}">
+                        <div class="relative h-48 bg-navy-900 overflow-hidden">
+                            <img src="${item.gambar}" onerror="this.src='https://placehold.co/600x400/112240/FFFFFF?text=${encodeURIComponent(item.nama)}'" alt="${item.nama}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3">
+                                ${statusBadge}
+                            </div>
+                            <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded bg-navy-950/80 text-white text-xs font-semibold">
+                                ${item.kategori}
+                            </span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-bold text-navy-700 dark:text-sky-400 mb-1">
+                                    <i class="fa-solid fa-location-dot mr-1"></i> ${item.negeri}
+                                </div>
+                                <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white line-clamp-2 mb-2">
+                                    ${item.nama}
+                                </h3>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 dark:border-navy-700 text-xs font-extrabold text-navy-900 dark:text-sky-400 flex items-center justify-between">
+                                <span>Lihat Detail Barang</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openBarangModal(id) {
+            const item = TOLONG_DATA_JSON.barang.find(g => g.id === id);
+            if (!item) return;
+
+            const isAvailable = item.status === 'Masih Ada';
+            const waText = encodeURIComponent(`Salam sejahtera, saya berminat untuk mengambil barang percuma *${item.nama}* (${item.lokasi}) yang disenaraikan di *http://Tolong.my*. Adakah barang ini masih ada?`);
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content-area');
+
+            const actionBtn = isAvailable
+                ? `<a href="https://wa.me/${item.telefon}?text=${waText}" target="_blank" rel="noopener noreferrer" 
+                      class="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm text-center shadow-lg transition-all flex items-center justify-center gap-2">
+                       <i class="fa-brands fa-whatsapp text-lg"></i> Nak Ambil Barang Pergi Ke WhatsApp Pemberi
+                   </a>`
+                : `<button disabled class="w-full py-4 px-6 rounded-xl bg-slate-300 dark:bg-navy-700 text-slate-600 dark:text-slate-400 font-extrabold text-sm text-center cursor-not-allowed">
+                       Maaf, Barang Ini Sudah Diambil
+                   </button>`;
+
+            content.innerHTML = `
+                <div>
+                    <div class="relative h-60 bg-navy-900">
+                        <img src="${item.gambar}" onerror="this.src='https://placehold.co/800x450/0A192F/FFFFFF?text=${encodeURIComponent(item.nama)}'" alt="${item.nama}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full ${isAvailable ? 'bg-emerald-600' : 'bg-slate-600'} text-white text-xs font-extrabold shadow">
+                                ${item.status}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase">${item.kategori} • ${item.negeri}</span>
+                            <h2 class="font-heading font-extrabold text-2xl text-navy-900 dark:text-white mt-1">${item.nama}</h2>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-700 dark:text-slate-200">
+                            <p><strong><i class="fa-solid fa-location-dot text-sky-500 mr-1.5"></i> Lokasi Pengambilan:</strong> ${item.lokasi}</p>
+                            <p><strong><i class="fa-solid fa-circle-info text-sky-500 mr-1.5"></i> Keadaan Barang:</strong> ${item.keadaan}</p>
+                        </div>
+                        <div class="pt-2">
+                            ${actionBtn}
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // MODAL CLOSE, FAQ ACCORDION, CONTACT FORM & JSON EXPORT
+        // =====================================================================
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('detail-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        function toggleFaq(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function submitContactWhatsApp(e) {
+            e.preventDefault();
+            const nama = document.getElementById('contact-nama').value.trim();
+            const telefon = document.getElementById('contact-telefon').value.trim();
+            const mesej = document.getElementById('contact-mesej').value.trim();
+
+            const fullText = encodeURIComponent(`*Mesej Dari Website Tolong.my*\n\n👤 *Nama:* ${nama}\n📞 *No. Telefon:* ${telefon}\n💬 *Mesej:* ${mesej}`);
+            window.open(`https://wa.me/601123456789?text=${fullText}`, '_blank');
+        }
+
+        function downloadDataJson() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(TOLONG_DATA_JSON, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "data.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+    </script>
+</body>
+
+</html>
